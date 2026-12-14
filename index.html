@@ -3,8 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#fffbea">
 <title>PGY 招生影片拍攝時程</title>
-<meta name="claude:search" content="一日影片拍攝時程表網頁：依時間排列每個拍攝時段的地點、場次、拍攝內容、演員造型與道具，全部展開顯示。可選擇人名，標出該人在哪個時間、到哪裡、拍哪一場、穿什麼。淺黃底配深褐色標題與時間，類似電影拍攝通告單（call sheet）。">
+<meta name="claude:search" content="一日影片拍攝時程表網頁：依時間排列每個拍攝時段的地點、場次、拍攝內容、演員造型與道具，全部展開顯示。手機、平板、電腦都能瀏覽。可選擇人名，標出該人在哪個時間、到哪裡、拍哪一場、穿什麼。淺黃底配深褐色標題與時間，類似電影拍攝通告單（call sheet）。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@600;700&family=Noto+Sans+TC:wght@400;500;700&family=Cormorant+Garamond:wght@500;600&display=swap" rel="stylesheet">
 <style>
@@ -82,6 +83,43 @@ th{color:var(--mut);font-weight:500;font-size:14px}
  #me li{grid-template-columns:1fr;gap:2px}
  .layers{grid-template-columns:repeat(2,minmax(0,1fr))}
  .sum .who{margin-left:0;width:100%}
+}
+/* RWD */
+img{max-width:100%}
+nav label{white-space:nowrap}
+#quick{display:flex;gap:6px}
+#quick button{min-width:44px;padding:0}
+.scs{display:grid;gap:0 14px}
+@media(min-width:900px){
+ #me ol{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:28px}
+ #me li{grid-template-columns:7.8em minmax(0,1fr)}
+}
+@media(min-width:1180px){
+ .scs{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .scs .body{grid-template-columns:1fr}
+}
+@media(min-width:601px) and (max-width:899px){
+ .links{display:none}
+ .blk{grid-template-columns:6.2em minmax(0,1fr);gap:14px}
+ .blk .tm{font-size:20px}
+}
+@media(max-width:600px){
+ header.band{padding-block:20px 16px}
+ nav{padding-block:8px}
+ nav .wrap{gap:6px}
+ nav label{flex-basis:100%;font-size:13px;line-height:1.2}
+ #who{flex:1 1 0;width:0}
+ #quick{gap:4px}
+ .links{display:none}
+ .band{padding-block:20px}
+ .card{padding:16px}
+ .sum{padding:10px 12px 4px}
+ .body{padding:0 12px 12px;grid-template-columns:1fr}
+ .grid{gap:12px}
+}
+@media(max-width:380px){
+ #quick button{min-width:40px}
+ nav label{display:none}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
@@ -222,7 +260,7 @@ function render(){
    const L=letters(s.c);
    return `<div class="sc${hs?' hit':''}${who&&!hs?' off':''}"><div class="sum"><span class="no">${s.no==='訪談'?'訪談':'場 '+esc(s.no)}</span><span class="ti">${esc(s.ti)}</span><span class="who">${['A','B','C','D'].map(l=>`<span class="${L.includes(l)?'p':''}">${l}</span>`).join('')}</span></div>
    <div class="body"><p class="desc">${esc(s.d)}</p><div><h4>演員／造型</h4><ul>${s.c.map(l=>`<li>${k&&l.includes(k)?`<mark>${esc(l)}</mark>`:esc(l)}</li>`).join('')}</ul></div><div><h4>道具／備註</h4><ul>${s.p.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div></div></div>`}).join('');
-  return `<div class="blk${b.m?' misc':''}${dim?' dim':''}" id="b${i}"><div class="tm">${esc(b.s)}<small>– ${esc(b.e)}</small></div><div>${head}${sc}</div></div>`}).join('');
+  return `<div class="blk${b.m?' misc':''}${dim?' dim':''}" id="b${i}"><div class="tm">${esc(b.s)}<small>– ${esc(b.e)}</small></div><div>${head}${sc?`<div class="scs">${sc}</div>`:''}</div></div>`}).join('');
 
  /* me */
  const me=$('me');
