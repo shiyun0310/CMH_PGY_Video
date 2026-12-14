@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PGY 招生影片拍攝時程</title>
+<meta name="claude:search" content="一日影片拍攝時程表網頁：依時間排列每個拍攝時段的地點、場次、拍攝內容、演員造型與道具，全部展開顯示。可選擇人名，標出該人在哪個時間、到哪裡、拍哪一場、穿什麼。淺黃底配深褐色標題與時間，類似電影拍攝通告單（call sheet）。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@600;700&family=Noto+Sans+TC:wght@400;500;700&family=Cormorant+Garamond:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;
+--bg:#fffbea;--bg3:#fffbea;--ink:#1a1408;--ink2:#3b3220;--mut:#5f4f2a;
+--gold:linear-gradient(135deg,#7a4a00 0%,#9a6200 50%,#6a3c00 100%);--hd:#7a4100;
+--blue:#1c6fa8;--card:#ffffff;--line:rgba(90,65,10,.30);
+--serif:'Noto Serif TC',Georgia,serif;--num:'Cormorant Garamond','Times New Roman',serif;
+--sans:'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 var(--sans);overflow-x:clip}
+.band{padding-block:clamp(24px,4vw,56px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+a{color:var(--blue)}
+h1,h2,h3{font-family:var(--serif);margin:0;line-height:1.15}
+h1{font-size:clamp(34px,6vw,52px);background:var(--gold);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;letter-spacing:.04em}
+h2{font-size:clamp(24px,3.4vw,32px);color:var(--hd);margin-bottom:18px}
+h3{font-size:19px}
+.sub{color:var(--ink2);font-size:17px;margin:6px 0 0}
+.tag{display:inline-flex;align-items:center;padding:2px 12px;border-radius:20px;font-size:13px;border:1px solid rgba(28,111,168,.35);color:var(--blue);background:rgba(28,111,168,.07);white-space:nowrap}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;box-shadow:0 2px 10px rgba(120,95,30,.06)}
+.scroll{overflow-x:auto}
+button:focus-visible,select:focus-visible{outline:2px solid var(--hd);outline-offset:2px}
+nav{position:sticky;top:0;z-index:5;background:rgba(255,251,234,.94);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-block:1px solid var(--line);padding:10px max(5vw,16px)}
+nav .wrap{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+nav label{color:var(--ink2);font-size:14px}
+select,button{font:inherit;font-size:16px;min-height:44px;border-radius:10px;border:1px solid var(--line);background:#fffdf3;color:var(--ink);padding:0 12px;cursor:pointer}
+button.on{background:#7a4100;color:#fff;border-color:transparent;font-weight:700}
+.links{display:flex;gap:6px;overflow-x:auto;margin-left:auto}
+.links a{flex:none;font-size:14px;color:var(--ink2);text-decoration:none;padding:10px 8px}
+.links a:hover{color:var(--hd)}
+#me{display:none;margin-bottom:28px;border:2px solid #a8700f}
+#me.show{display:block}
+#me ol{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:10px}
+#me li{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:12px;padding:10px 0;border-top:1px solid var(--line)}
+#me .t{font-family:var(--sans);font-size:18px;color:var(--hd);line-height:1.4;font-weight:700}
+#me .w{color:var(--ink2);font-size:15px}
+.blk{display:grid;grid-template-columns:7.2em minmax(0,1fr);gap:18px;padding:18px 0;border-top:1px solid var(--line)}
+.blk .tm{font-family:var(--sans);font-size:22px;line-height:1.2;color:var(--hd);font-weight:700}
+.blk .tm small{display:block;font-size:16px;color:var(--ink2);font-weight:500}
+.blk.misc .tm{color:var(--ink)}
+.blk.dim{opacity:.45}
+.blk.cur{background:linear-gradient(90deg,rgba(214,59,59,.10),transparent 60%);border-radius:12px}
+.place{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:8px}
+.dot{width:12px;height:12px;border-radius:50%;flex:none;border:1px solid rgba(0,0,0,.15)}
+.note{color:var(--ink2);font-size:15px;margin:2px 0 6px}
+.sc{border:1px solid var(--line);border-radius:12px;background:var(--card);margin-top:8px}
+.sc.hit{border:2px solid #a8700f;background:#fff1b8}
+.sc.off{opacity:.45}
+.sum{padding:10px 14px 4px;display:flex;flex-wrap:wrap;gap:6px 10px;align-items:baseline}
+.sum .no{font-size:17px;color:#1d4e89;min-width:3.6em;font-weight:700}
+.sum .ti{font-weight:700}
+.sum .who{margin-left:auto;display:flex;gap:4px}
+.who span{font-size:13px;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:#f3ead0;border:1px solid var(--line);color:var(--mut)}
+.who span.p{background:#1d4e89;color:#fff;border-color:transparent;font-weight:700}
+.body{padding:0 14px 14px;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px 22px;font-size:15px}
+.body .desc{grid-column:1/-1;margin:0}
+.body h4{margin:0 0 4px;font-size:13px;color:var(--mut);font-weight:500}
+.body ul{margin:0;padding-left:1.1em;color:var(--ink2)}
+.body li mark{background:#f6d77a;color:var(--ink);border-radius:4px;padding:0 3px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:16px}
+.card ul,.card ol{margin:8px 0 0;padding-left:1.2em;color:var(--ink2)}
+.card li{margin:4px 0}
+.layers{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:12px}
+.layers div{border-radius:10px;padding:14px 8px;text-align:center;font-size:14px;line-height:1.35;border:1px solid var(--line)}
+.layers b{display:block;font-family:var(--serif);font-size:16px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--mut);font-weight:500;font-size:14px}
+@media(max-width:600px){
+ .blk{grid-template-columns:1fr;gap:6px}
+ .blk .tm{font-size:22px}.blk .tm small{display:inline;margin-left:6px}
+ #me li{grid-template-columns:1fr;gap:2px}
+ .layers{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .sum .who{margin-left:0;width:100%}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header class="band">
+ <div class="wrap">
+  <span class="tag">貳參玖柒映像 × 奇美醫院</span>
+  <h1 style="margin-top:12px">下一站．奇美</h1>
+  <p class="sub">PGY 招生影片拍攝時程　12/15（二）</p>
+ </div>
+</header>
+
+<nav>
+ <div class="wrap">
+  <label for="who">看誰的通告</label>
+  <select id="who"></select>
+  <span id="quick"></span>
+  <div class="links"><a href="#timeline">時程</a><a href="#notes">注意事項</a><a href="#crew">劇組</a></div>
+ </div>
+</nav>
+
+<main>
+ <section class="band" id="timeline">
+  <div class="wrap">
+   <div class="card" id="me"></div>
+   <h2>當日時程</h2>
+   <div id="tl"></div>
+  </div>
+ </section>
+
+ <section class="band" id="notes">
+  <div class="wrap">
+   <h2>注意事項</h2>
+   <div class="grid">
+    <div class="card"><h3>演員</h3><ol>
+     <li>請於拍攝指定時間抵達。</li>
+     <li>拍攝節奏緊湊，容易延遲或超前，請前後各保留一小時彈性，方便劇組調度。</li>
+     <li>以上時間為初估，若有異動製片會即時聯繫。</li>
+     <li>主角群需大量換裝，有時間序連戲問題，請協助留意。</li>
+     <li>A 的替身需與 A 身高、髮型、髮色相似，衣服需與 A 的內搭第 4 件同色。</li>
+     <li>除手術室外，拍攝期間皆不戴口罩。</li>
+    </ol></div>
+    <div class="card"><h3>道具</h3><ol>
+     <li>道具簡報都需可編輯。</li>
+     <li>美術道具請協助處理。</li>
+     <li>場 4 要用拍立得拍出實體合照，供場 31 連戲（同一天上午就要用到）。</li>
+     <li>場 8 病人演員需在拍攝前先上石膏到 60%，拍完要有人協助拆除。</li>
+    </ol></div>
+    <div class="card" style="grid-column:1/-1"><h3>主角服裝：每人帶 4 件內搭</h3>
+     <p class="note">以現有衣服為主，前期是較正式的淺色襯衫，後期漸變成深色 T-shirt 或 polo 衫；每位都要有識別證等身上標配物件。各場實際穿哪件，已寫在下方每一場的造型欄。</p>
+     <div class="layers">
+      <div style="background:#e9e4d8;color:#1a1d26"><b>第 1 件</b>場 1–8<br>最淺（不要白色，會搭白袍）</div>
+      <div style="background:#a9b3c2;color:#10141d"><b>第 2 件</b>場 9–16<br>次淺</div>
+      <div style="background:#4b5a74;color:#f5f0e8"><b>第 3 件</b>場 17–24<br>次深</div>
+      <div style="background:#1b2233;color:#f5f0e8;border:1px solid var(--line)"><b>第 4 件</b>場 25–31<br>最深</div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </section>
+
+
+ <section class="band" id="crew">
+  <div class="wrap">
+   <h2>劇組與人員</h2>
+   <div class="grid">
+    <div class="card"><h3>貳參玖柒映像整合有限公司</h3>
+     <p class="note">統編 82933542</p>
+     <table><tbody>
+      <tr><th>製片</th><td>蘇嫆維　<a href="tel:0937134437">0937-134-437</a></td></tr>
+      <tr><th>導演</th><td>楊凱淳</td></tr>
+      <tr><th>導演助理</th><td>黃宜萱</td></tr>
+      <tr><th>攝影</th><td>張承皓（兼燈光組）</td></tr>
+      <tr><th>攝大助</th><td>黃文翔（兼燈光組）</td></tr>
+      <tr><th>製片助理</th><td>劉子祺（兼燈光組）</td></tr>
+     </tbody></table>
+    </div>
+    <div class="card"><h3>主角</h3>
+     <table><tbody>
+      <tr><th>A 內科</th><td>洪景文（含 A+ 兩年後）</td></tr>
+      <tr><th>B 外科</th><td>陳建廷</td></tr>
+      <tr><th>C 兒科</th><td>黃承煬</td></tr>
+      <tr><th>D 婦產科</th><td>蔡旻錡</td></tr>
+     </tbody></table>
+     <p class="note" style="margin-top:12px">PGY 臨演：陳揚恩、高品霓、曾俊耀、陳奕宏、葉芳君、黃崢嶼、劉祐辰</p>
+    </div>
+    <div class="card"><h3>院內協助</h3>
+     <ul>
+      <li>主治／講師：黃琪雅（內科）、周佳佑（外科）、黃筱倫（兒科）、邱品焜（婦產科）、李承翰、楊峻嘉</li>
+      <li>行政：陳詩芸、黃貞琳、陳宣穎、盧英云</li>
+      <li>護理：黃惠津、高瑞穗</li>
+      <li>實習醫學生：周哲宇（中山醫六年級）、林瑞慈（中山後醫四年級），第 3 位待補</li>
+      <li>一般科：郭妍伶</li>
+     </ul>
+    </div>
+   </div>
+  </div>
+ </section>
+
+
+</main>
+
+
+<script>
+{
+let B,blocks,P;
+const ACT=new Set(['洪景文','陳建廷','黃承煬','蔡旻錡','陳揚恩','高品霓','曾俊耀','陳奕宏','葉芳君','黃崢嶼','劉祐辰']);
+const ADM=new Set(['陳詩芸','黃貞琳','陳宣穎','盧英云']);
+const key=n=>{for(const[,g]of P)for(const p of g)if(p[0]===n)return p[2]||p[0];return n};
+
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const mins=t=>{const[h,m]=t.split(':');return h*60+ +m};
+const D0=7*60,D1=20*60,pct=t=>(mins(t)-D0)/(D1-D0)*100;
+const letters=c=>{const j=c.join(' ');return['A','B','C','D'].filter(L=>new RegExp(L+'\\+?(洪|陳|黃|蔡)').test(j))};
+
+let who='';
+function start(){
+const $=id=>document.getElementById(id);
+
+/* picker */
+$('who').innerHTML='<option value="">全部人員</option>'+P.map(([g,l])=>`<optgroup label="${esc(g)}">${l.map(p=>`<option value="${esc(p[0])}">${esc(p[0])}${p[1]?'｜'+esc(p[1]):''}</option>`).join('')}</optgroup>`).join('');
+$('quick').innerHTML=[['洪景文','A'],['陳建廷','B'],['黃承煬','C'],['蔡旻錡','D']].map(([n,l])=>`<button type="button" data-n="${n}" title="${n}">${l}</button>`).join(' ');
+
+function hit(sc){if(!who)return false;const k=key(who);return sc.c.some(l=>l.includes(k))}
+
+function render(){
+ const k=who?key(who):'';
+
+ /* timeline */
+ $('tl').innerHTML=blocks.map((b,i)=>{
+  const any=b.sc&&b.sc.some(hit);
+  const dim=who&&!any&&!(b.m&&((ACT.has(who)&&b.s==='07:30')||(ADM.has(who)&&b.s==='07:00')));
+  const head=b.m?`<h3>${esc(b.t)}</h3>${b.n?`<p class="note">${esc(b.n)}</p>`:''}`:
+   `<div class="place"><span class="dot" style="background:${B[b.b][1]}"></span><h3>${esc(b.t)}</h3><span class="tag">${esc(B[b.b][0])}｜${esc(b.fl)}</span>${b.x?`<span class="note">（${esc(b.x)}）</span>`:''}</div>`;
+  const sc=(b.sc||[]).map(s=>{const hs=hit(s);
+   const L=letters(s.c);
+   return `<div class="sc${hs?' hit':''}${who&&!hs?' off':''}"><div class="sum"><span class="no">${s.no==='訪談'?'訪談':'場 '+esc(s.no)}</span><span class="ti">${esc(s.ti)}</span><span class="who">${['A','B','C','D'].map(l=>`<span class="${L.includes(l)?'p':''}">${l}</span>`).join('')}</span></div>
+   <div class="body"><p class="desc">${esc(s.d)}</p><div><h4>演員／造型</h4><ul>${s.c.map(l=>`<li>${k&&l.includes(k)?`<mark>${esc(l)}</mark>`:esc(l)}</li>`).join('')}</ul></div><div><h4>道具／備註</h4><ul>${s.p.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div></div></div>`}).join('');
+  return `<div class="blk${b.m?' misc':''}${dim?' dim':''}" id="b${i}"><div class="tm">${esc(b.s)}<small>– ${esc(b.e)}</small></div><div>${head}${sc}</div></div>`}).join('');
+
+ /* me */
+ const me=$('me');
+ if(!who){me.className='card';me.innerHTML='';}
+ else{
+  const rows=[];
+  if(ADM.has(who))rows.push(['07:00','第六停車場','劇組及行政人員集合、器材準備']);
+  if(ACT.has(who))rows.push(['07:30','第五醫療大樓 5F','演員集合，場地、造型、美術道具確認']);
+  blocks.forEach(b=>{(b.sc||[]).forEach(s=>{if(hit(s)){const line=s.c.find(l=>l.includes(k));rows.push([`${b.s}–${b.e}`,`${B[b.b][0]} ${b.fl}・${b.t}`,`${s.no==='訪談'?'院長訪談':'場 '+s.no}｜${s.ti}`,line])}})});
+  me.className='card show';
+  me.innerHTML=`<h3>${esc(who)} 的通告</h3><p class="note">共 ${rows.length-(ACT.has(who)?1:0)-(ADM.has(who)?1:0)} 場。時間為初估，請前後保留一小時彈性；異動以製片通知為準。</p>`+
+   (rows.length?`<ol>${rows.map(r=>`<li><div class="t">${r[0]}</div><div><b>${esc(r[2])}</b><div class="w">${esc(r[1])}</div>${r[3]?`<div class="w">造型：${esc(r[3])}</div>`:''}</div></li>`).join('')}</ol>`:'<p class="note">細表中沒有排到此人的場次。</p>');
+ }
+ document.querySelectorAll('#quick button').forEach(x=>x.classList.toggle('on',x.dataset.n===who));
+ tick();
+}
+
+function tick(){
+ const d=new Date(),t=d.getHours()*60+d.getMinutes();
+ document.querySelectorAll('.blk.cur').forEach(e=>e.classList.remove('cur'));
+ if(!(d.getFullYear()===2026&&d.getMonth()===11&&d.getDate()===15))return;
+ const i=blocks.findIndex(b=>mins(b.s)<=t&&t<mins(b.e)&&b.s!=='07:30');
+ if(i>=0)$('b'+i).classList.add('cur');
+}
+
+$('who').addEventListener('change',e=>{who=e.target.value;save();render()});
+$('quick').addEventListener('click',e=>{const n=e.target.dataset.n;if(!n)return;who=who===n?'':n;$('who').value=who;save();render()});
+function save(){try{localStorage.setItem('pgy-who',who)}catch(e){}}
+try{const w=localStorage.getItem('pgy-who');if(w&&[...$('who').options].some(o=>o.value===w)){who=w;$('who').value=w}}catch(e){}
+render();
+const tickTimer=setInterval(tick,60000);
+}
+fetch('schedule.json',{cache:'no-store'}).then(r=>r.json()).then(d=>{B=Object.fromEntries(Object.entries(d.buildings).map(([k,v])=>[k,[v.name,v.color]]));const r=(o,K)=>Object.fromEntries(Object.entries(o).map(([k,v])=>[K[k]||k,v]));const BK={"start":"s","end":"e","nonShoot":"m","title":"t","note":"n","building":"b","floor":"fl","remark":"x","scenes":"sc"},SK={"no":"no","title":"ti","description":"d","cast":"c","props":"p"};blocks=d.blocks.map(b=>{const o=r(b,BK);if(o.sc)o.sc=o.sc.map(s=>r(s,SK));return o});P=d.people.map(g=>[g.group,g.members.map(m=>[m.name,m.role||'',m.match||''])]);start()}).catch(e=>{document.getElementById('tl').textContent='讀不到 schedule.json：'+e.message});
+
+}
+</script>
+</body>
+</html>
